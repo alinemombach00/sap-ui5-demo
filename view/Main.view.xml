@@ -1,0 +1,169 @@
+<mvc:View
+    controllerName="demo.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    displayBlock="true">
+
+    <App id="app">
+        <Page
+            id="page"
+            title="SAP UI5 Demo - sap.m.Table &amp; sap.ui.table.Table">
+
+            <content>
+
+                <!-- Exemple 1: sap.m.Table -->
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title text="Example 1: sap.m.Table" level="H2" class="sapUiSmallMarginBottom"/>
+
+                    <Table
+                        id="mTable"
+                        headerText="sap.m.Table - Responsive Table"
+                        items="{/productsM}"
+                        alternateRowColors="true"
+                        fixedLayout="true"
+                        showSeparators="All">
+
+                        <columns>
+                            <Column>
+                                <header>
+                                    <Label text="ID"/>
+                                </header>
+                            </Column>
+                            <Column>
+                                <header>
+                                    <Label text="Product Name"/>
+                                </header>
+                            </Column>
+                            <Column>
+                                <header>
+                                    <Label text="Price"/>
+                                </header>
+                            </Column>
+                            <Column width="50%">
+                                <header>
+                                    <Label text="Items List"/>
+                                </header>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{id}"/>
+                                    <Input
+                                        value="{name}"
+                                        width="100%"/>
+                                    <Input
+                                        value="{price}"
+                                        width="100%"
+                                        type="Number"/>
+
+                                    <!-- List dentro da célula -->
+                                    <VBox width="100%">
+                                        <Button
+                                            text="Add Item"
+                                            type="Emphasized"
+                                            press="onAddItemM"
+                                            class="sapUiTinyMarginBottom"/>
+
+                                        <List
+                                            mode="Delete"
+                                            delete="onDeleteItemM"
+                                            items="{items}">
+                                            <CustomListItem>
+                                                <content>
+                                                    <HBox alignItems="Center" width="100%">
+                                                        <Label
+                                                            text="Value:"
+                                                            width="60px"/>
+                                                        <Input
+                                                            value="{value}"
+                                                            width="100%"
+                                                            placeholder="Enter value..."/>
+                                                    </HBox>
+                                                </content>
+                                            </CustomListItem>
+                                        </List>
+                                    </VBox>
+
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+
+                <!-- Example 2: sap.ui.table.Table -->
+                <VBox class="sapUiMediumMarginTop">
+                    <Title text="Example 2: sap.ui.table.Table" level="H2" class="sapUiSmallMarginBottom"/>
+
+                    <table:Table
+                        id="uiTable"
+                        rows="{/productsUI}"
+                        selectionMode="None"
+                        visibleRowCount="5"
+                        alternateRowColors="true"
+                        columnHeaderVisible="true"
+                        >
+                        <!-- fix with rowHeight  -->
+                        <table:columns>
+                            <table:Column width="80px">
+                                <Label text="ID"/>
+                                <table:template>
+                                    <Text text="{id}"/>
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="150px">
+                                <Label text="Product Name"/>
+                                <table:template>
+                                    <Input value="{name}" width="100%"/>
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="120px">
+                                <Label text="Price"/>
+                                <table:template>
+                                    <Input value="{price}" width="100%" type="Number"/>
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column>
+                                <Label text="Items List"/>
+                                <table:template>
+                                    <VBox width="100%">
+                                        <Button
+                                            text="Add Item"
+                                            type="Emphasized"
+                                            press="onAddItemUI"
+                                            class="sapUiTinyMarginBottom"/>
+
+                                        <List
+                                            mode="Delete"
+                                            delete="onDeleteItemUI"
+                                            items="{items}">
+                                            <CustomListItem>
+                                                <content>
+                                                    <HBox alignItems="Center" width="100%">
+                                                        <Label
+                                                            text="Value:"
+                                                            width="60px"/>
+                                                        <Input
+                                                            value="{value}"
+                                                            width="100%"
+                                                            placeholder="Enter value..."/>
+                                                    </HBox>
+                                                </content>
+                                            </CustomListItem>
+                                        </List>
+                                    </VBox>
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                </VBox>
+
+            </content>
+        </Page>
+    </App>
+</mvc:View>

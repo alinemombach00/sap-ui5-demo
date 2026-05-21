@@ -1,0 +1,8 @@
+{
+  "name": "sap-ui5-demo",
+  "version": "1.0.0",
+  "description": "SAP UI5 Demo Application",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  }
+}
